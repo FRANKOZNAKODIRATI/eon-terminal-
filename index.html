@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eon BIOS Terminal</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/webp" href="images/goon1.webp">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="loginContainer">
+    <h2>Unesite Username i Lozinku</h2>
+    <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required><br>
+        <input type="password" id="password" placeholder="Lozinka" required><br>
+        <button type="submit">Login</button>
+        <div class="message" id="loginMessage"></div>
+    </form>
+</div>
+
+<!-- IP/Model -->
+<div class="container hidden" id="ipContainer">
+    <h1>STB BIOS Checker</h1>
+    <form id="ipForm">
+        <label>IP Address:</label><br>
+        <input type="text" id="ipAddress" placeholder="e.g., 192.168.0.1" required><br>
+
+        <!-- NEW SCAN IP BUTTON & PROGRESS -->
+        <button type="button" id="scanIpButton">Scan IP</button>
+        <div id="scanIpContainer" class="hidden">
+            <h3>Scanning for IPs...</h3>
+            <div class="progress-bar">
+                <div class="progress" id="scanIpProgress"></div>
+            </div>
+            <div id="ipList" class="hidden"></div>
+        </div>
+
+        <label>Model:</label><br>
+        <select id="modelNumber" required>
+            <option value="" disabled selected>Select model</option>
+            <option value="KSTB6020">KSTB6020</option>
+            <option value="SDSTB01">SDSTB01</option>
+            <option value="PDS2100">PDS2100</option>
+        </select>
+        <div id="modelPhoto"></div>
+        <button type="submit">CONNECT</button>
+    </form>
+    <p id="ipMessage"></p>
+</div>
+
+<!-- LOADING -->
+<div class="container hidden" id="loadingContainer">
+    <h2 id="loadingText">Connecting...</h2>
+    <div class="progress-bar">
+        <div class="progress" id="progressFill"></div>
+    </div>
+</div>
+
+<!-- ISSUE CHECKER -->
+<div class="container hidden" id="issueCheckerContainer">
+    <h2>Scanning for issues...</h2>
+    <div class="progress-bar">
+        <div class="progress" id="scanProgressFill"></div>
+    </div>
+    <p id="issueResult"></p>
+    <button id="applyFixButton" class="hidden">Apply Fix</button>
+    <div id="applyFixProgressContainer" class="hidden">
+        <h3>Applying fix...</h3>
+        <div class="progress-bar">
+            <div class="progress" id="applyFixProgress"></div>
+        </div>
+    </div>
+</div>
+
+<!-- SETTINGS/INFO -->
+<div class="container hidden" id="settingsContainer">
+    <h2>Device Information</h2>
+    <p id="modelInfo"></p>
+    <img id="modelImage" class="model-photo" src="">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
